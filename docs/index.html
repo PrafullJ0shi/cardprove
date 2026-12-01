@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>cardprove</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Gabarito:wght@600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main>
+    <h1>cardprove</h1>
+    <p class="lead">A hosted Agent Card is only as trustworthy as the hash stored with it. This page loads the card shipped in this repository, computes a SHA-256 of the exact bytes, and compares it to the published digest. That is the same check the Concordium Agent Registry stores on-chain as metadata_hash. This page does not talk to a Concordium node.</p>
+
+    <p id="status">Loading the card…</p>
+    <p>Live SHA-256</p>
+    <p class="hash" id="live-hash">—</p>
+    <p>Published SHA-256</p>
+    <p class="hash" id="published-hash">—</p>
+    <p id="match">—</p>
+
+    <label for="expected">Expected hash (edit to try a mismatch)</label>
+    <input id="expected" type="text" spellcheck="false" autocomplete="off">
+    <div class="row">
+      <button type="button" id="check">Check hash</button>
+      <button type="button" class="secondary" id="reset">Reset published hash</button>
+    </div>
+
+    <hr>
+    <h2>This agent</h2>
+    <p><strong id="card-name">—</strong></p>
+    <p id="card-desc"></p>
+    <ul id="card-skills"></ul>
+    <p class="note" id="badge-status"></p>
+
+    <h2>What is still off-chain</h2>
+    <p>Official registration mints a CIS-8004 token on the Concordium testnet and stores this card's hash as metadata_hash. That needs a Concordium wallet, a testnet account, and a signed register transaction. Test CCD is free. The independent “Verified by Concordium” human badge is a separate identity-provider step in a browser. This repository does not claim either of those yet. A CCDExplorer link will be added after a registration succeeds.</p>
+  </main>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
