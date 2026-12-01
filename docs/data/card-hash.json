@@ -1,0 +1,10 @@
+{
+  "agent_uri": "https://prafullj0shi.github.io/cardprove/agent-card.json",
+  "bytes": 3266,
+  "sha256": "2989bd081ea883d7d4a380cbb84f5090776979d36c1437fa69c64d306b1b18ba",
+  "algorithm": "SHA-256 of the exact UTF-8 bytes of docs/agent-card.json, including the trailing newline. Do not pretty-print or reorder keys before hashing.",
+  "on_chain_metadata_hash": null,
+  "token_id": null,
+  "ccdexplorer": null,
+  "note": "Computed locally from the committed file. Not yet anchored on the Concordium testnet registry."
+}

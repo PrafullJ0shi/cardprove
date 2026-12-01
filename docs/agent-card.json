@@ -1,0 +1,94 @@
+{
+  "type": "https://eips.ethereum.org/EIPS/eip-8004#registration-v1",
+  "name": "cardprove",
+  "description": "Proves that a hosted Agent Card still matches a SHA-256 hash. That is the same check the Concordium Agent Registry stores on-chain as metadata_hash. This card is complete and public; on-chain coordinates will be filled after a testnet registration.",
+  "image": "https://prafullj0shi.github.io/cardprove/assets/banner-light.png",
+  "version": "0.1.0",
+  "provider": {
+    "organization": "Prafull Joshi",
+    "url": "https://github.com/PrafullJ0shi/cardprove"
+  },
+  "supportedInterfaces": [
+    {
+      "url": "https://prafullj0shi.github.io/cardprove/agent-card.json",
+      "protocolBinding": "HTTP+JSON",
+      "protocolVersion": "1.0"
+    }
+  ],
+  "capabilities": {
+    "streaming": false,
+    "pushNotifications": false,
+    "extensions": [
+      {
+        "uri": "https://docs.concordium.com/a2a-extensions/concordium-badge/v1",
+        "description": "Verified by Concordium badge — on-chain agent identity in a CIS-8004 registry. Coordinates are empty until this agent is registered.",
+        "required": false,
+        "params": {
+          "status": "not-registered",
+          "tokenAddress": "",
+          "owner": {
+            "account": ""
+          },
+          "contracts": {
+            "cis8004": "index 10082, subindex 0 — confirm on the testnet registry before use",
+            "cis8": "index 10081, subindex 0 — confirm on the testnet registry before use"
+          },
+          "verify": "Resolve tokenAddress via CIS-8004 agent_of; confirm owner + status is Active + card SHA-256 equals metadata_hash.",
+          "verification": {
+            "service": "Concordium Agent Registry (pending registration)",
+            "verifyUrl": "",
+            "mcp": "https://agent-registry-mcp.concordium.com/mcp",
+            "docs": "https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html",
+            "testnetRegistry": "https://testnet-agent-registry.concordium.com/"
+          }
+        }
+      }
+    ]
+  },
+  "defaultInputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "defaultOutputModes": [
+    "text/plain",
+    "application/json"
+  ],
+  "skills": [
+    {
+      "id": "hash-card",
+      "name": "Hash a card",
+      "description": "Return the SHA-256 digest of the exact bytes of a hosted Agent Card. Do not reformat the file.",
+      "tags": [
+        "hash",
+        "agent-card",
+        "cis-8004"
+      ]
+    },
+    {
+      "id": "verify-card",
+      "name": "Verify a card",
+      "description": "Fetch or accept card bytes, recompute SHA-256, and compare it to an expected hash. After registration, the expected hash is the on-chain metadata_hash.",
+      "tags": [
+        "verify",
+        "agent-card",
+        "metadata_hash"
+      ]
+    }
+  ],
+  "documentationUrl": "https://github.com/PrafullJ0shi/cardprove",
+  "services": [
+    {
+      "name": "A2A",
+      "endpoint": "https://prafullj0shi.github.io/cardprove/agent-card.json",
+      "version": "0.1.0"
+    },
+    {
+      "name": "verify",
+      "endpoint": "https://prafullj0shi.github.io/cardprove/",
+      "version": "0.1.0"
+    }
+  ],
+  "x402Support": true,
+  "active": true,
+  "registrations": []
+}

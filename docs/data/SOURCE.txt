@@ -1,0 +1,18 @@
+Agent Card format
+  https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/agent-card.html
+  https://docs.concordium.com/en/mainnet/how-to/integrations/agent-registry.html
+  https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/concordium-badge.html
+  https://docs.concordium.com/en/mainnet/technical-reference/agent-registry/cis-8004.html
+
+Testnet registry
+  https://testnet-agent-registry.concordium.com/
+
+Test CCD
+  Wallet Request CCD, or once per account:
+  curl -X PUT https://wallet-proxy.testnet.concordium.com/v0/testnetGTUDrop/<Base58Address>
+
+Programme
+  https://www.encodeclub.com/programmes/concordium-trusted-agents-hackathon
+  https://www.concordium.com/article/concordium-trusted-agents-hackathon-encode-club
+
+The SHA-256 in card-hash.json is of this repository's docs/agent-card.json, not of the Market Data Agent example in the official docs.
