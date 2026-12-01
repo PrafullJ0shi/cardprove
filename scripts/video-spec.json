@@ -1,0 +1,38 @@
+{
+  "accent": "#3F4A32",
+  "display": "Gabarito",
+  "text": "Atkinson Hyperlegible",
+  "mono": "IBM Plex Mono",
+  "foot": "cardprove  \u00b7  Agent Card  \u00b7  SHA-256 of exact bytes",
+  "slides": [
+    {
+      "title": "cardprove",
+      "body": "A hosted Agent Card is only as trustworthy as the hash stored with it. This agent proves the card still matches a SHA-256 digest \u2014 the same check the Concordium registry stores on-chain as metadata_hash.",
+      "seconds": 7
+    },
+    {
+      "title": "The card",
+      "body": "The repository hosts a combined ERC-8004 and A2A Agent Card. The badge block is present, but on-chain coordinates stay empty until a testnet registration. The page does not claim a verified-human badge.",
+      "seconds": 8
+    },
+    {
+      "title": "Tests",
+      "body": "The suite checks the published digest, a mismatch, a malformed card, and a mock x402 payment before a verify call.",
+      "cmd": "node --test tests/card.test.js",
+      "output": "cardprove   3 passed   0 failed",
+      "seconds": 6
+    },
+    {
+      "title": "The demo page",
+      "body": "The public page loads the hosted card, hashes the exact bytes in the browser, and compares them to the published digest. It does not talk to a Concordium node.",
+      "image": "/workspace/hackathons/cardprove/docs/assets/demo.png",
+      "seconds": 8,
+      "max_h": 620
+    },
+    {
+      "title": "What is still off-chain",
+      "body": "A CIS-8004 mint and a CCDExplorer link need a Concordium testnet wallet and free test CCD. The independent identity-provider badge is a separate browser step. Do not spend personal funds. A go-live plan is in the repository.",
+      "seconds": 8
+    }
+  ]
+}

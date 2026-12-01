@@ -1,0 +1,13 @@
+{
+  "name": "cardprove",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Prove that a hosted Agent Card still matches its SHA-256 hash.",
+  "license": "MIT",
+  "scripts": {
+    "start": "node scripts/serve.js",
+    "test": "node --test tests/card.test.js",
+    "hash": "node src/cli.js hash docs/agent-card.json",
+    "verify": "node src/cli.js verify docs/agent-card.json"
+  }
+}
